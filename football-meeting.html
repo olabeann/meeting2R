@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2R 비디오 미팅 정리 | 팀 전술 리뷰</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface2: #f0f2f5;
+    --border: #e4e7ec;
+    --text: #111827;
+    --text2: #4b5563;
+    --text3: #9ca3af;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --accent2: #16a34a;
+    --accent2-light: #f0fdf4;
+    --accent3: #dc2626;
+    --accent3-light: #fef2f2;
+    --accent4: #d97706;
+    --accent4-light: #fffbeb;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --ig-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: clamp(14px, 2.5vw, 16px);
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* ── Instagram Banner ── */
+  .ig-banner {
+    background: var(--surface);
+    padding: clamp(14px, 3vw, 20px) clamp(16px, 5vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ig-banner-text {
+    font-size: clamp(13px, 2.2vw, 15px);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .ig-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ig-gradient);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(13px, 2.2vw, 14px);
+    padding: 10px 20px;
+    border-radius: 50px;
+    transition: opacity 0.2s, transform 0.2s;
+    min-height: 44px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ig-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .ig-btn svg { flex-shrink: 0; }
+
+  /* ── Container ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 40px);
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background: var(--surface);
+    padding: clamp(36px, 7vw, 64px) 0 clamp(24px, 5vw, 40px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: clamp(11px, 1.8vw, 13px);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .page-title {
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .page-subtitle {
+    font-size: clamp(14px, 2.5vw, 17px);
+    color: var(--text2);
+    font-weight: 400;
+  }
+
+  .header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .header-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: clamp(13px, 2vw, 14px);
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    min-height: 44px;
+    transition: opacity 0.2s, transform 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .header-link-btn:hover { opacity: 0.82; transform: translateY(-1px); }
+
+  .link-match {
+    background: #ff0000;
+    color: #fff;
+  }
+
+  .link-def {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .link-atk {
+    background: var(--accent2-light);
+    color: var(--accent2);
+    border-color: var(--accent2);
+  }
+
+  /* ── Section title ── */
+  .section-title {
+    font-size: clamp(18px, 3.5vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .section-title span {
+    display: inline-block;
+    width: 4px;
+    height: 1em;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-right: 10px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  /* ── Hero cards ── */
+  .hero-section {
+    padding: clamp(28px, 5vw, 48px) 0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 600px) {
+    .hero-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: clamp(18px, 3vw, 24px);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .hero-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .hero-card-icon {
+    font-size: 28px;
+    margin-bottom: 2px;
+  }
+
+  .hero-card-label {
+    font-size: clamp(11px, 1.8vw, 12px);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .hero-card-title {
+    font-size: clamp(15px, 2.5vw, 17px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .hero-card-desc {
+    font-size: clamp(13px, 2vw, 14px);
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .hero-card.blue { border-top: 3px solid var(--accent); }
+  .hero-card.green { border-top: 3px solid var(--accent2); }
+  .hero-card.red { border-top: 3px solid var(--accent3); }
+  .hero-card.yellow { border-top: 3px solid var(--accent4); }
+
+  /* ── Content sections ── */
+  .content-section {
+    padding: clamp(20px, 4vw, 40px) 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Tactic cards (detailed) ── */
+  .tactic-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .tactic-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .tactic-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: clamp(16px, 3vw, 22px);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+  }
+
+  .tactic-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .tactic-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tactic-card-title {
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .tactic-card-body {
+    font-size: clamp(13px, 2vw, 14px);
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .tactic-card-body p + p { margin-top: 8px; }
+
+  .tactic-card-body .highlight {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  .tactic-card-body .timestamp {
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 600;
+    background: var(--surface2);
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Checklist ── */
+  .checklist {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 32px);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(14px, 2.2vw, 15px);
+    color: var(--text);
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+    border-radius: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+
+  .checklist-item:hover { background: var(--surface2); }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .checklist-item.checked .check-box {
+    background: var(--accent2);
+    border-color: var(--accent2);
+  }
+
+  .checklist-item.checked .check-box::after {
+    content: '✓';
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .checklist-item.checked .check-text {
+    text-decoration: line-through;
+    color: var(--text3);
+  }
+
+  .check-text { flex: 1; font-weight: 500; }
+
+  /* ── FAQ accordion ── */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-item {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(14px, 3vw, 18px) clamp(16px, 3vw, 22px);
+    cursor: pointer;
+    font-size: clamp(14px, 2.2vw, 15px);
+    font-weight: 700;
+    color: var(--text);
+    min-height: 52px;
+    transition: background 0.15s;
+    user-select: none;
+  }
+
+  .faq-question:hover { background: var(--surface2); }
+
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.25s, background 0.2s;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .faq-item.open .faq-answer { max-height: 600px; }
+
+  .faq-answer-inner {
+    padding: 0 clamp(16px, 3vw, 22px) clamp(14px, 3vw, 18px);
+    font-size: clamp(13px, 2vw, 14px);
+    color: var(--text2);
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  /* ── Formation badge ── */
+  .formation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 50px;
+    margin: 16px 0;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Instagram bottom banner ── */
+  .ig-bottom-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 32px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+    margin: clamp(28px, 5vw, 48px) 0;
+  }
+
+  .ig-bottom-text strong {
+    display: block;
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .ig-bottom-text p {
+    font-size: clamp(13px, 2vw, 14px);
+    color: var(--text2);
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: clamp(20px, 4vw, 32px) 0;
+    text-align: center;
+    color: var(--text3);
+    font-size: 13px;
+  }
+
+  /* ── Table scroll ── */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-sm);
+  }
+
+  table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    background: var(--surface);
+    font-size: clamp(13px, 2vw, 14px);
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--surface2);
+    font-weight: 700;
+    color: var(--text2);
+    font-size: clamp(11px, 1.8vw, 13px);
+    letter-spacing: 0.03em;
+  }
+
+  td { color: var(--text); }
+
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tag-def { background: var(--accent-light); color: var(--accent); }
+  .tag-atk { background: var(--accent2-light); color: var(--accent2); }
+  .tag-crit { background: var(--accent3-light); color: var(--accent3); }
+</style>
+</head>
+<body>
+
+<!-- ── Page Header ── -->
+<header class="page-header">
+  <div class="container">
+    <div class="header-badge">⚽ 2R 전술 리뷰</div>
+    <h1 class="page-title">비디오 미팅 정리</h1>
+    <p class="page-subtitle">수비 조직력과 공격 전개 개선을 위한 팀 전술 분석</p>
+    <div class="header-links">
+      <a href="https://youtu.be/lSS2zYr6zSc" target="_blank" class="header-link-btn link-match">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        2R 경기 영상 보기
+      </a>
+      <a href="https://youtu.be/5qClsDXW5hU" target="_blank" class="header-link-btn link-def">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        동고FC 수비 모델
+      </a>
+      <a href="https://youtu.be/E0-GX5QEF9k" target="_blank" class="header-link-btn link-atk">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        동고FC 공격 모델
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ── Hero Summary Cards ── -->
+<section class="hero-section">
+  <div class="container">
+    <h2 class="section-title"><span></span>핵심 요약</h2>
+    <div class="hero-grid">
+      <div class="hero-card blue">
+        <div class="hero-card-icon">🛡️</div>
+        <div class="hero-card-label">수비</div>
+        <div class="hero-card-title">맨투맨 & 라인 유지</div>
+        <div class="hero-card-desc">코너킥 수비는 확실한 맨투맨, 수비 라인은 항상 일자로 맞추기</div>
+      </div>
+      <div class="hero-card green">
+        <div class="hero-card-icon">⚡</div>
+        <div class="hero-card-label">압박</div>
+        <div class="hero-card-title">공보다 사람을 막기</div>
+        <div class="hero-card-desc">압박 시 공만 따라가지 않고 내 담당 선수를 막는 것이 핵심</div>
+      </div>
+      <div class="hero-card red">
+        <div class="hero-card-icon">🏃</div>
+        <div class="hero-card-label">공격</div>
+        <div class="hero-card-title">측면 활용 & 먼저 출발</div>
+        <div class="hero-card-desc">중앙보다 측면을 적극 활용하고, 킥 모션 순간 먼저 움직이기</div>
+      </div>
+      <div class="hero-card yellow">
+        <div class="hero-card-icon">👁️</div>
+        <div class="hero-card-label">인식</div>
+        <div class="hero-card-title">시야 체크 & 커버</div>
+        <div class="hero-card-desc">공 받기 전 주변 스캔, 한 명 압박 시 나머지는 반드시 커버</div>
+      </div>
+      <div class="hero-card blue">
+        <div class="hero-card-icon">📐</div>
+        <div class="hero-card-label">포메이션</div>
+        <div class="hero-card-title">4-3-3 예정</div>
+        <div class="hero-card-desc">다음 경기는 미드필더를 높게 올려 측면을 적극적으로 활용</div>
+      </div>
+      <div class="hero-card green">
+        <div class="hero-card-icon">🗣️</div>
+        <div class="hero-card-label">소통</div>
+        <div class="hero-card-title">서로 말해주기</div>
+        <div class="hero-card-desc">약속된 움직임과 다를 때 팀원끼리 적극적으로 소통하기</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Detailed Tactics ── -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title"><span></span>상황별 전술 분석</h2>
+    <div class="tactic-grid">
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">1</div>
+          <div class="tactic-card-title">코너킥 수비</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="highlight">맨투맨 수비</span>를 확실히 하고 상대와 컨택을 유지해야 한다.</p>
+          <p>골대와 공 사이 경로를 막아 슈팅·헤더 위치 진입을 차단하기.</p>
+          <p>공은 바운드 전에 한 번에 클리어링하는 것이 좋다.</p>
+          <p>골키퍼는 잡을 수 있는 상황이면 공을 잡아 팀이 정비할 시간을 확보하기.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">2</div>
+          <div class="tactic-card-title">페널티 박스 안 수비</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="highlight">공과 사람을 함께 견제</span>하며, 공 궤적을 예상해 빠르게 클리어링.</p>
+          <p><span class="timestamp">3:37</span> 시연님의 위치 선점이 좋은 예시.</p>
+          <p><span class="timestamp">4:03</span> 박스 안 공이 살아있는 동안 담당 선수를 절대 놓치면 안 됨.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">3</div>
+          <div class="tactic-card-title">수비 라인과 커버</div>
+        </div>
+        <div class="tactic-card-body">
+          <p>공은 <span class="highlight">측면으로 클리어링</span>. 중앙으로 보내면 상대 찬스가 된다.</p>
+          <p><span class="timestamp">13:08</span> 1명 압박 시 나머지 3명은 뒤에서 커버 준비해야 했음.</p>
+          <p><span class="timestamp">30:24</span> 수비 라인이 Z자 형태로 무너져 오프사이드 라인 붕괴.</p>
+          <p>공만 보지 말고 상대 선수와 우리 라인을 함께 봐야 한다.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">4</div>
+          <div class="tactic-card-title">압박 상황</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="timestamp">9:20</span> 상대 골키퍼 공이 떨어지는 순간 압박 시작 타이밍이었다.</p>
+          <p>압박 시 <span class="highlight">내가 맡은 사람을 막는 것</span>이 핵심. 공만 따라가면 공간이 뚫린다.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">5</div>
+          <div class="tactic-card-title">공격 전개와 측면 활용</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="timestamp">7:28</span> 상대 수비가 가운데 몰려있을 때 <span class="highlight">측면이 비어있었음</span>.</p>
+          <p><span class="timestamp">15:30</span> 다빈이 공간을 차지하고 있었지만 연결 부재.</p>
+          <p><span class="timestamp">17:30</span> 측면 연결 후 중앙 공격수가 앞 공간에서 받을 준비 필요.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">6</div>
+          <div class="tactic-card-title">공격 시 라인 올리기</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="timestamp">7:42</span> 침투 움직임은 좋았지만 수비수·미드필더 라인이 함께 올라오지 못함.</p>
+          <p>다음 경기는 <span class="highlight">4-3-3</span> 포메이션. 미드필더를 높게 올려 측면을 적극 활용할 계획.</p>
+          <div class="formation-badge">⚽ 4-3-3 포메이션</div>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">7</div>
+          <div class="tactic-card-title">프리킥 공격</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="timestamp">8:52</span> 오프사이드 라인 한두 걸음 뒤에 있다가 <span class="highlight">킥 직전 먼저 움직이기</span>.</p>
+          <p><span class="timestamp">18:40</span> 공 차는 소리 듣고 움직이는 것이 아니라 킥 모션 순간 출발해야 함.</p>
+          <p>미리 공간에 들어가면 골키퍼 시야를 가려 찬스를 만들 수 있다.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">8</div>
+          <div class="tactic-card-title">공 받기 전 시야 체크</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="timestamp">12:47</span> 여유가 있었지만 사전 스캔이 없어 급하게 처리함.</p>
+          <p>공이 내 쪽으로 올 것 같은 순간부터 <span class="highlight">계속 주변을 스캔</span>해야 한다.</p>
+        </div>
+      </div>
+
+      <div class="tactic-card">
+        <div class="tactic-card-header">
+          <div class="tactic-num">9</div>
+          <div class="tactic-card-title">위치 간격과 움직임</div>
+        </div>
+        <div class="tactic-card-body">
+          <p><span class="timestamp">24:00</span> 성주·나라님이 더 벌려서 상대 수비를 혼란시켜야 한다.</p>
+          <p><span class="timestamp">34:18</span> 골키퍼 공 잡으면 <span class="highlight">넓게 위치 잡기</span>. 여경님이 소통 도움 요청.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Timeline Table ── -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title"><span></span>주요 장면 타임라인</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>타임스탬프</th>
+            <th>분류</th>
+            <th>내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=217" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">3:37 ↗</a></td><td><span class="tag tag-def">수비</span></td><td>시연님 위치 선점 좋은 예시</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=243" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">4:03 ↗</a></td><td><span class="tag tag-def">수비</span></td><td>박스 안 코너킥 — 담당 선수 놓치지 않기</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=360" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">6:00 ↗</a></td><td><span class="tag tag-crit">실점위기</span></td><td>중앙 클리어링 → 상대 찬스 발생</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=448" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">7:28 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>측면 공간 비었지만 연결 못함</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=462" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">7:42 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>침투는 좋았으나 라인 올리기 부재</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=532" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">8:52 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>프리킥 — 상대 수비 내려놔 유리한 상황</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=560" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">9:20 ↗</a></td><td><span class="tag tag-def">수비</span></td><td>압박 타이밍 놓침 — 공만 따라감</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=710" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">11:50 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>중앙 공 연결 위험 — 측면 전개 권장</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=767" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">12:47 ↗</a></td><td><span class="tag tag-def">수비</span></td><td>시야 체크 부재로 급하게 처리</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=788" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">13:08 ↗</a></td><td><span class="tag tag-crit">실점위기</span></td><td>커버 없이 공만 바라봄</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=930" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">15:30 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>측면 다빈 공간 활용 못함</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=1050" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">17:30 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>측면 연결 후 중앙 준비 필요</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=1120" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">18:40 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>프리킥 — 킥 소리 후 출발 (개선 필요)</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=1140" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">19:00 ↗</a></td><td><span class="tag tag-def">수비</span></td><td>시연님 경합 나갈 때 나머지 커버 못함</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=1358" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">22:38 ↗</a></td><td><span class="tag tag-crit">실점위기</span></td><td>클리어링 후 달려나가 뒷공간 오픈</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=1440" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">24:00 ↗</a></td><td><span class="tag tag-atk">공격</span></td><td>성주·나라님 간격 좁음</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=1824" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">30:24 ↗</a></td><td><span class="tag tag-crit">실점위기</span></td><td>수비 라인 Z자 형태 붕괴</td></tr>
+          <tr><td><a href="https://youtu.be/lSS2zYr6zSc?t=2058" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">34:18 ↗</a></td><td><span class="tag tag-def">수비</span></td><td>골키퍼 공 잡을 때 위치가 좁음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── Checklist ── -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title"><span></span>꼭 기억해야 할 것</h2>
+    <div class="checklist">
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">⚽ 코너킥 수비는 맨투맨으로 확실하게 붙기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">🎯 박스 안에서는 내가 맡은 선수를 끝까지 놓치지 않기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">↗️ 공은 가능하면 중앙이 아니라 측면으로 클리어링하기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">🛡️ 한 명이 압박하면 나머지는 반드시 커버하기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">👀 공만 보지 말고 사람과 공간을 같이 보기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">📏 수비 라인은 일자로 맞추기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">⚡ 킥 모션이 나오면 먼저 움직이기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">🏃 공격수는 공보다 먼저 출발하기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">🔍 공 받기 전에는 계속 시야 체크하기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">🧤 골키퍼가 공을 잡으면 넓게 벌려서 위치 잡기</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">🗣️ 약속된 움직임과 다를 때 서로 말해주기</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title"><span></span>자주 묻는 전술 Q&A</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>코너킥 수비 때 골키퍼는 언제 잡고, 언제 걷어내야 하나요?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            손으로 잡을 수 있는 상황이라면 잡는 것이 우선입니다. 공을 잡으면 우리 선수들이 위치를 정비할 시간을 벌 수 있어 더 안정적인 전개가 가능합니다. 단, 상대가 강하게 달려오고 있어 잡기 위험한 상황이라면 바로 걷어내야 합니다. 상황 판단이 중요합니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>압박 상황에서 공을 따라가면 안 되나요?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            공만 쫓아가면 상대 선수가 빠져나갈 공간이 생깁니다. 9:20 장면에서처럼 다빈 쪽 공간이 뚫리는 결과가 나왔습니다. 압박 시에는 내가 담당하는 선수를 막는 것이 핵심입니다. 공은 결국 선수에게 오기 때문에, 선수를 막으면 자연스럽게 공도 막을 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>프리킥 공격 때 언제 움직여야 하나요?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            공 차는 소리를 듣고 움직이는 것이 아니라, 킥 모션이 나오는 순간 바로 출발해야 합니다. 공격수는 항상 공보다 먼저 출발하는 것을 의식해야 합니다. 미리 공간에 들어가면 공을 못 받더라도 골키퍼의 시야를 가려 팀에 도움이 됩니다. 오프사이드 라인 한두 걸음 뒤에 있다가 타이밍을 잡는 것이 좋습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>수비 라인이 무너지지 않으려면 어떻게 해야 하나요?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            30:24 장면에서처럼 라인이 Z자로 무너지면 오프사이드 라인이 깨지고 실점 위험이 커집니다. 시연님이 수비 라인 위치를 잡아주는 역할을 하고 있으니, 수비수들은 시연님의 리딩을 잘 따라가야 합니다. 상대가 골대 방향으로 전진할 때 우리도 몸을 골대 방향으로 돌려서 일자 라인을 유지해야 합니다. 공만 보지 말고 라인 전체를 의식하세요.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>골키퍼가 공을 잡았을 때 필드 선수들은 어떻게 해야 하나요?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            34:18 장면처럼 골키퍼가 공을 잡았을 때는 선수들이 넓게 벌려서 위치를 잡아야 합니다. 훈련에서 연습한 것처럼 넓은 위치를 잡아야 빌드업이 쉬워집니다. 여경님이 골키퍼 공 잡을 때 위치가 좋지 않으면 "넓게 서라"고 소통해주면 좋겠습니다. 팀 전체가 같은 기준으로 움직이는 것이 중요합니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>왜 측면 활용이 중요한가요?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            7:28 장면에서 상대 수비가 가운데로 몰려 있을 때 측면이 많이 비어 있었습니다. 중앙으로 공이 들어오면 상대 수비 밀집 지역을 뚫어야 하지만, 측면으로 전개하면 공간이 열려 훨씬 유리한 상황을 만들 수 있습니다. 다음 경기 4-3-3 포메이션에서는 미드필더를 높게 올려 측면을 더 적극적으로 활용할 계획입니다.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Reference Videos ── -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title"><span></span>참고 영상</h2>
+    <p style="font-size:clamp(13px,2vw,14px);color:var(--text2);margin-bottom:16px;">훈련을 통해 진행할 예정이며, 아래 동고FC 모델 영상을 참고해 주세요.</p>
+    <div style="display:grid;grid-template-columns:1fr;gap:14px;">
+      <a href="https://youtu.be/lSS2zYr6zSc" target="_blank" style="display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:clamp(14px,3vw,20px);text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;box-shadow:var(--shadow-sm);" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.10)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='var(--shadow-sm)';this.style.transform='none'">
+        <div style="width:44px;height:44px;border-radius:10px;background:#ff0000;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:clamp(11px,1.8vw,12px);font-weight:700;color:var(--text3);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:3px;">경기 영상</div>
+          <div style="font-size:clamp(14px,2.5vw,16px);font-weight:800;color:var(--text);">2R 경기 영상</div>
+          <div style="font-size:13px;color:#ff0000;font-weight:600;margin-top:2px;">youtu.be/lSS2zYr6zSc</div>
+        </div>
+      </a>
+      <a href="https://youtu.be/5qClsDXW5hU" target="_blank" style="display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:clamp(14px,3vw,20px);text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;box-shadow:var(--shadow-sm);" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.10)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='var(--shadow-sm)';this.style.transform='none'">
+        <div style="width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:clamp(11px,1.8vw,12px);font-weight:700;color:var(--text3);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:3px;">수비 모델 참고</div>
+          <div style="font-size:clamp(14px,2.5vw,16px);font-weight:800;color:var(--text);">동고FC 수비 모델</div>
+          <div style="font-size:13px;color:var(--accent);font-weight:600;margin-top:2px;">youtu.be/5qClsDXW5hU</div>
+        </div>
+      </a>
+      <a href="https://youtu.be/E0-GX5QEF9k" target="_blank" style="display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:clamp(14px,3vw,20px);text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;box-shadow:var(--shadow-sm);" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.10)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='var(--shadow-sm)';this.style.transform='none'">
+        <div style="width:44px;height:44px;border-radius:10px;background:var(--accent2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:clamp(11px,1.8vw,12px);font-weight:700;color:var(--text3);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:3px;">공격 모델 참고</div>
+          <div style="font-size:clamp(14px,2.5vw,16px);font-weight:800;color:var(--text);">동고FC 공격 모델</div>
+          <div style="font-size:13px;color:var(--accent2);font-weight:600;margin-top:2px;">youtu.be/E0-GX5QEF9k</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>2R 비디오 미팅 정리 · 동고 FC 남성팀 내부 자료</p>
+  </div>
+</footer>
+
+<script>
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
